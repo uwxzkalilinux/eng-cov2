@@ -67,10 +67,10 @@ export default async function ManagerDashboard() {
   const data = await getDashboardData(session.user.id);
 
   const stats = [
-    { label: "إجمالي الفقرات", value: data.totalTasks, icon: "📋", color: "from-blue-500/20 to-blue-600/10", border: "border-blue-500/20" },
-    { label: "مكتملة", value: data.completed, icon: "✅", color: "from-green-500/20 to-green-600/10", border: "border-green-500/20" },
-    { label: "متأخرة", value: data.overdue, icon: "⚠️", color: "from-red-500/20 to-red-600/10", border: "border-red-500/20" },
-    { label: "قيد التنفيذ", value: data.inProgress, icon: "⚙️", color: "from-amber-500/20 to-amber-600/10", border: "border-amber-500/20" },
+    { label: "إجمالي الفقرات", value: data.totalTasks, icon: <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>, color: "bg-[#1e1e1e]", border: "border-white/5 hover:border-[#d4af37]/50" },
+    { label: "مكتملة", value: data.completed, icon: <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>, color: "bg-[#1e1e1e]", border: "border-white/5 hover:border-[#d4af37]/50" },
+    { label: "متأخرة", value: data.overdue, icon: <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>, color: "bg-[#1e1e1e]", border: "border-white/5 hover:border-[#d4af37]/50" },
+    { label: "قيد التنفيذ", value: data.inProgress, icon: <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>, color: "bg-[#1e1e1e]", border: "border-white/5 hover:border-[#d4af37]/50" },
   ];
 
   return (
@@ -81,32 +81,32 @@ export default async function ManagerDashboard() {
       </div>
 
       {/* Stats Row */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         {stats.map((s) => (
-          <div key={s.label} className={`stat-card bg-gradient-to-br ${s.color} border ${s.border}`}>
-            <div className="flex items-center justify-between mb-3">
-              <span className="text-2xl">{s.icon}</span>
-              <span className="text-3xl font-bold text-white">{s.value}</span>
+          <div key={s.label} className={`group p-8 rounded-3xl ${s.color} border ${s.border} transition-all duration-300 flex flex-col items-center justify-center text-center cursor-default`}>
+            <div className="mb-4 text-slate-500 group-hover:text-[#d4af37] transition-colors">
+              {s.icon}
             </div>
-            <p className="text-slate-400 text-sm">{s.label}</p>
+            <span className="text-5xl font-black text-slate-200 group-hover:text-white transition-colors tracking-tight">{s.value}</span>
+            <p className="text-slate-400 text-lg mt-2 font-medium">{s.label}</p>
           </div>
         ))}
       </div>
 
       {/* Progress Bar */}
-      <div className="glass-card p-5">
-        <div className="flex items-center justify-between mb-3">
-          <h2 className="font-semibold text-white">نسبة الإنجاز الكلية</h2>
-          <span className="text-amber-400 font-bold text-lg">{data.progress}%</span>
+      <div className="glass-card p-8">
+        <div className="flex items-center justify-between mb-6">
+          <h2 className="text-xl font-bold text-white">نسبة الإنجاز الكلية</h2>
+          <span className="text-[#d4af37] font-black text-3xl">{data.progress}%</span>
         </div>
-        <div className="progress-bar">
-          <div className="progress-fill" style={{ width: `${data.progress}%` }} />
+        <div className="w-full h-4 bg-[#121212] rounded-full overflow-hidden border border-white/5">
+          <div className="h-full bg-[#d4af37] transition-all duration-500" style={{ width: `${data.progress}%` }} />
         </div>
-        <div className="flex gap-4 mt-3 text-xs text-slate-500">
-          <span>✅ مكتمل: {data.completed}</span>
-          <span>⚙️ جاري: {data.inProgress}</span>
-          <span>🕐 انتظار: {data.pending}</span>
-          <span>⚠️ متأخر: {data.overdue}</span>
+        <div className="flex flex-wrap gap-6 mt-6 text-sm text-slate-400 font-medium justify-center">
+          <span className="flex items-center gap-2"><div className="w-3 h-3 rounded-full bg-slate-300"></div> مكتمل: {data.completed}</span>
+          <span className="flex items-center gap-2"><div className="w-3 h-3 rounded-full bg-[#d4af37]"></div> جاري: {data.inProgress}</span>
+          <span className="flex items-center gap-2"><div className="w-3 h-3 rounded-full bg-slate-600"></div> انتظار: {data.pending}</span>
+          <span className="flex items-center gap-2"><div className="w-3 h-3 rounded-full bg-red-900"></div> متأخر: {data.overdue}</span>
         </div>
       </div>
 
@@ -140,19 +140,19 @@ export default async function ManagerDashboard() {
         </div>
 
         {/* Upcoming Deadlines */}
-        <div className="glass-card p-5">
-          <h2 className="font-semibold text-white mb-4">المواعيد القادمة (7 أيام)</h2>
-          <div className="space-y-2">
-            {data.upcoming.length === 0 && <p className="text-slate-500 text-sm">لا توجد مواعيد خلال 7 أيام</p>}
+        <div className="glass-card p-8">
+          <h2 className="text-xl font-bold text-white mb-6">المواعيد القادمة (7 أيام)</h2>
+          <div className="space-y-3">
+            {data.upcoming.length === 0 && <p className="text-slate-500 text-base text-center py-4">لا توجد مواعيد خلال 7 أيام</p>}
             {data.upcoming.map((task) => {
               const daysLeft = Math.ceil((task.endDate.getTime() - Date.now()) / (1000 * 60 * 60 * 24));
               return (
-                <div key={task.id} className="flex items-center justify-between p-3 rounded-xl bg-white/3 border border-white/5 hover:border-amber-500/20 transition-colors">
+                <div key={task.id} className="flex flex-col sm:flex-row sm:items-center justify-between p-4 rounded-2xl bg-[#121212] border border-white/5 hover:border-[#d4af37]/30 transition-colors gap-3">
                   <div>
-                    <p className="text-sm font-medium text-slate-200">{task.titleAr}</p>
-                    <p className="text-xs text-slate-500">{task.zone.nameAr}</p>
+                    <p className="text-base font-bold text-slate-200">{task.titleAr}</p>
+                    <p className="text-sm text-slate-500 mt-1">{task.zone.nameAr}</p>
                   </div>
-                  <span className={`badge ${daysLeft <= 2 ? "badge-overdue" : "badge-medium"}`}>
+                  <span className={`px-4 py-2 text-sm font-bold rounded-full text-center ${daysLeft <= 2 ? "bg-red-900/30 text-red-400" : "bg-[#d4af37]/10 text-[#d4af37]"}`}>
                     {daysLeft} يوم
                   </span>
                 </div>

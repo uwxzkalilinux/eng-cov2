@@ -121,21 +121,21 @@ export default function ManagerZonesPage() {
             <h2 className="text-lg font-bold text-white mb-4 flex-shrink-0">إنشاء منطقة جديدة</h2>
             <div className="space-y-4 overflow-y-auto flex-1 pr-1 custom-scrollbar">
               <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="text-xs text-slate-400 mb-1 block">الاسم (AR) *</label>
-                  <input className="input" value={form.nameAr} onChange={(e) => setForm({ ...form, nameAr: e.target.value })} placeholder="مثال: المبنى أ" />
+                <div className="floating-group">
+                  <input className="floating-input peer" placeholder=" " value={form.nameAr} onChange={(e) => setForm({ ...form, nameAr: e.target.value })} />
+                  <label className="floating-label">الاسم (AR) *</label>
                 </div>
-                <div>
-                  <label className="text-xs text-slate-400 mb-1 block">Name (EN)</label>
-                  <input className="input" dir="ltr" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="e.g. Block A" />
+                <div className="floating-group">
+                  <input className="floating-input peer" dir="ltr" placeholder=" " value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
+                  <label className="floating-label">Name (EN)</label>
                 </div>
               </div>
-              <div>
-                <label className="text-xs text-slate-400 mb-1 block">المشروع *</label>
-                <select className="input" value={form.projectId} onChange={(e) => setForm({ ...form, projectId: e.target.value })}>
+              <div className="floating-group">
+                <select className="floating-input peer" value={form.projectId} onChange={(e) => setForm({ ...form, projectId: e.target.value })}>
                   <option value="">اختر مشروعاً</option>
                   {projects.map((p) => <option key={p.id} value={p.id}>{p.nameAr}</option>)}
                 </select>
+                <label className="floating-label" style={{ top: "0.5rem", fontSize: "0.65rem", color: "rgba(212, 175, 55, 0.8)", transform: "translateY(0)" }}>المشروع *</label>
               </div>
               <div>
                 <label className="text-xs text-slate-400 mb-2 block">المهندسون المعيّنون</label>

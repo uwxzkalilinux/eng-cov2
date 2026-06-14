@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { signOut, useSession } from "next-auth/react";
@@ -138,9 +139,9 @@ const NAV_ITEMS: NavItem[] = [
 ];
 
 const ROLE_COLORS: Record<Role, string> = {
-  SUPER_ADMIN: "text-purple-400",
-  PROJECT_MANAGER: "text-amber-400",
-  ENGINEER: "text-blue-400",
+  SUPER_ADMIN: "text-[#d4af37]",
+  PROJECT_MANAGER: "text-[#d4af37]",
+  ENGINEER: "text-[#a0a0a0]",
 };
 
 const ROLE_LABELS: Record<Role, string> = {
@@ -153,26 +154,32 @@ export function Sidebar() {
   const pathname = usePathname();
   const { data: session } = useSession();
   const t = useTranslations("nav");
+  const [collapsed, setCollapsed] = useState(false);
 
   const role = session?.user?.role as Role;
   const visibleItems = NAV_ITEMS.filter((item) => item.roles.includes(role));
 
   return (
-    <aside className="sidebar">
-      {/* Logo + Bell */}
-      <div className="p-4 border-b border-white/5">
-        <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center shadow-lg shadow-orange-500/20 flex-shrink-0">
-            <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
-            </svg>
+    <aside className={`sidebar ${collapsed ? "collapsed" : ""}`}>
+      {/* Header & Toggle */}
+      <div className={`p-4 border-b border-white/5 flex items-center ${collapsed ? "justify-center" : "justify-between"}`}>
+        {!collapsed && (
+          <div className="flex items-center gap-3">
+            <div className="w-9 h-9 rounded-xl bg-[#1e1e1e] border border-[#d4af37]/30 flex items-center justify-center flex-shrink-0">
+              <svg className="w-5 h-5 text-[#d4af37]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+              </svg>
+            </div>
+            <div className="flex-1 min-w-0">
+              <h1 className="text-sm font-bold text-white leading-tight">إدارة المشاريع</h1>
+            </div>
           </div>
-          <div className="flex-1 min-w-0">
-            <h1 className="text-sm font-bold text-white leading-tight">إدارة المشاريع</h1>
-            <p className="text-xs text-slate-500">الإنشائية</p>
-          </div>
-          <NotificationBell />
-        </div>
+        )}
+        <button onClick={() => setCollapsed(!collapsed)} className="p-2 rounded-lg hover:bg-white/5 text-slate-400 transition-colors">
+          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
       </div>
 
       {/* Nav Links */}
@@ -180,17 +187,18 @@ export function Sidebar() {
         {visibleItems.map((item) => {
           const isActive = pathname === item.href || pathname.startsWith(item.href + "/");
           return (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={`sidebar-link ${isActive ? "active" : ""}`}
-            >
-              {item.icon}
-              <span>{t(item.labelKey as any)}</span>
-              {isActive && (
-                <span className="mr-auto w-1.5 h-1.5 rounded-full bg-amber-400" />
-              )}
-            </Link>
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`sidebar-link ${isActive ? "active" : ""} ${collapsed ? "justify-center px-0" : ""}`}
+                title={collapsed ? t(item.labelKey as any) : undefined}
+              >
+                {item.icon}
+                {!collapsed && <span>{t(item.labelKey as any)}</span>}
+                {isActive && !collapsed && (
+                  <span className="mr-auto w-1.5 h-1.5 rounded-full bg-[#d4af37]" />
+                )}
+              </Link>
           );
         })}
       </nav>
@@ -198,27 +206,30 @@ export function Sidebar() {
       {/* User Profile */}
       {session?.user && (
         <div className="p-3 border-t border-white/5">
-          <div className="flex items-center gap-3 p-2 rounded-xl">
-            <div className="w-9 h-9 rounded-xl bg-slate-700 flex items-center justify-center text-sm font-bold text-white flex-shrink-0">
+          <div className={`flex items-center gap-3 p-2 rounded-xl ${collapsed ? "justify-center" : ""}`}>
+            <div className="w-9 h-9 rounded-xl bg-[#2d2d2d] flex items-center justify-center text-sm font-bold text-[#d4af37] flex-shrink-0">
               {session.user.name?.charAt(0)}
             </div>
-            <div className="flex-1 min-w-0">
-              <p className="text-sm font-medium text-white truncate">
-                {session.user.nameAr || session.user.name}
-              </p>
-              <p className={`text-xs ${ROLE_COLORS[role]}`}>
-                {ROLE_LABELS[role]}
-              </p>
-            </div>
+            {!collapsed && (
+              <div className="flex-1 min-w-0">
+                <p className="text-sm font-medium text-white truncate">
+                  {session.user.nameAr || session.user.name}
+                </p>
+                <p className={`text-xs ${ROLE_COLORS[role]}`}>
+                  {ROLE_LABELS[role]}
+                </p>
+              </div>
+            )}
           </div>
           <button
             onClick={() => signOut({ callbackUrl: "/login" })}
-            className="w-full mt-2 btn btn-secondary text-sm py-2"
+            className={`w-full mt-2 btn btn-secondary text-sm ${collapsed ? "p-2 justify-center" : "py-2"}`}
+            title={collapsed ? "تسجيل الخروج" : undefined}
           >
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
             </svg>
-            تسجيل الخروج
+            {!collapsed && "تسجيل الخروج"}
           </button>
         </div>
       )}

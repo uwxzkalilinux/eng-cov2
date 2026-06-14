@@ -232,48 +232,48 @@ export default function ManagerTasksPage() {
             <h2 className="text-lg font-bold text-white mb-4 flex-shrink-0">إنشاء فقرة جديدة</h2>
             <div className="space-y-4 overflow-y-auto flex-1 pr-1 custom-scrollbar">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label className="text-xs text-slate-400 mb-1 block">عنوان الفقرة (AR) *</label>
-                  <input className="input" value={form.titleAr} onChange={(e) => setForm({ ...form, titleAr: e.target.value })} placeholder="مثال: صب أساسات الطابق الأول" />
+                <div className="floating-group">
+                  <input className="floating-input peer" placeholder=" " value={form.titleAr} onChange={(e) => setForm({ ...form, titleAr: e.target.value })} />
+                  <label className="floating-label">عنوان الفقرة (AR) *</label>
                 </div>
-                <div>
-                  <label className="text-xs text-slate-400 mb-1 block">Task Title (EN)</label>
-                  <input className="input" dir="ltr" value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} placeholder="e.g. Foundation Pouring - Floor 1" />
+                <div className="floating-group">
+                  <input className="floating-input peer" dir="ltr" placeholder=" " value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} />
+                  <label className="floating-label">Task Title (EN)</label>
                 </div>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label className="text-xs text-slate-400 mb-1 block">المنطقة *</label>
-                  <select className="input" value={form.zoneId} onChange={(e) => setForm({ ...form, zoneId: e.target.value })}>
+                <div className="floating-group">
+                  <select className="floating-input peer" value={form.zoneId} onChange={(e) => setForm({ ...form, zoneId: e.target.value })}>
                     <option value="">اختر منطقة</option>
                     {zones.map((z) => <option key={z.id} value={z.id}>{z.nameAr}</option>)}
                   </select>
+                  <label className="floating-label" style={{ top: "0.5rem", fontSize: "0.65rem", color: "rgba(212, 175, 55, 0.8)", transform: "translateY(0)" }}>المنطقة *</label>
                 </div>
-                <div>
-                  <label className="text-xs text-slate-400 mb-1 block">المهندس المسؤول *</label>
-                  <select className="input" value={form.engineerId} onChange={(e) => setForm({ ...form, engineerId: e.target.value })}>
+                <div className="floating-group">
+                  <select className="floating-input peer" value={form.engineerId} onChange={(e) => setForm({ ...form, engineerId: e.target.value })}>
                     <option value="">اختر مهندس</option>
                     {engineers.map((e) => <option key={e.id} value={e.id}>{e.nameAr || e.name}</option>)}
                   </select>
+                  <label className="floating-label" style={{ top: "0.5rem", fontSize: "0.65rem", color: "rgba(212, 175, 55, 0.8)", transform: "translateY(0)" }}>المهندس المسؤول *</label>
                 </div>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <div>
-                  <label className="text-xs text-slate-400 mb-1 block">تاريخ البداية *</label>
-                  <input type="date" className="input" dir="ltr" value={form.startDate} onChange={(e) => setForm({ ...form, startDate: e.target.value })} />
+                <div className="floating-group">
+                  <input type="date" className="floating-input peer" dir="ltr" value={form.startDate} onChange={(e) => setForm({ ...form, startDate: e.target.value })} />
+                  <label className="floating-label" style={{ top: "0.5rem", fontSize: "0.65rem", color: "rgba(212, 175, 55, 0.8)", transform: "translateY(0)" }}>تاريخ البداية *</label>
                 </div>
-                <div>
-                  <label className="text-xs text-slate-400 mb-1 block">تاريخ الانتهاء *</label>
-                  <input type="date" className="input" dir="ltr" value={form.endDate} onChange={(e) => setForm({ ...form, endDate: e.target.value })} />
+                <div className="floating-group">
+                  <input type="date" className="floating-input peer" dir="ltr" value={form.endDate} onChange={(e) => setForm({ ...form, endDate: e.target.value })} />
+                  <label className="floating-label" style={{ top: "0.5rem", fontSize: "0.65rem", color: "rgba(212, 175, 55, 0.8)", transform: "translateY(0)" }}>تاريخ الانتهاء *</label>
                 </div>
-                <div>
-                  <label className="text-xs text-slate-400 mb-1 block">الأولوية *</label>
-                  <select className="input" value={form.priority} onChange={(e) => setForm({ ...form, priority: e.target.value })}>
+                <div className="floating-group">
+                  <select className="floating-input peer" value={form.priority} onChange={(e) => setForm({ ...form, priority: e.target.value })}>
                     <option value="LOW">منخفضة</option>
                     <option value="MEDIUM">متوسطة</option>
                     <option value="HIGH">عالية</option>
                     <option value="CRITICAL">حرجة</option>
                   </select>
+                  <label className="floating-label" style={{ top: "0.5rem", fontSize: "0.65rem", color: "rgba(212, 175, 55, 0.8)", transform: "translateY(0)" }}>الأولوية *</label>
                 </div>
               </div>
 

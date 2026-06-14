@@ -122,7 +122,7 @@ export default function TaskDetailPage() {
   const isOverdue = new Date(task.endDate) < new Date() && task.status !== "COMPLETED";
 
   return (
-    <div className="animate-fade-in space-y-5 max-w-4xl">
+    <div className="animate-fade-in space-y-5 w-full">
       {/* Header */}
       <div className="glass-card p-5">
         <div className="flex items-start justify-between gap-4">
@@ -135,19 +135,18 @@ export default function TaskDetailPage() {
             <h1 className="text-xl font-bold text-white">{task.titleAr}</h1>
             <p className="text-slate-400 text-sm mt-1">{task.descriptionAr}</p>
           </div>
-          <div className="flex flex-col items-end gap-2">
-            <div className="flex gap-2 w-full justify-end">
-              <button 
-                onClick={handleDelete} 
-                disabled={deleting} 
-                className="btn bg-red-500/10 hover:bg-red-500/20 text-red-400 py-1.5 px-3 text-xs mb-1">
-                {deleting ? "جاري الحذف..." : "حذف الفقرة 🗑️"}
-              </button>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="text-xs text-slate-400">تغيير الحالة:</span>
+          <div className="flex flex-col items-end gap-3">
+            <button 
+              onClick={handleDelete} 
+              disabled={deleting} 
+              className="btn btn-danger py-2 px-4 text-xs">
+              {deleting ? "جاري الحذف..." : "حذف الفقرة 🗑️"}
+            </button>
+
+            <div className="form-group w-40">
+              <label className="form-label-tab text-xs py-1">تغيير الحالة</label>
               <select
-                className="input w-36 text-sm"
+                className="input text-sm font-bold"
                 value={task.status}
                 disabled={updatingStatus}
                 onChange={(e) => updateStatus(e.target.value)}
@@ -161,37 +160,40 @@ export default function TaskDetailPage() {
           </div>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-4 pt-4 border-t border-white/5">
-          <div>
-            <p className="text-xs text-slate-500 mb-1">المنطقة</p>
-            <p className="text-sm text-white font-medium">{task.zone.nameAr}</p>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6 pt-6 border-t border-white/5">
+          <div className="form-group">
+            <label className="form-label-tab text-xs">المنطقة</label>
+            <div className="input h-11 flex items-center text-sm font-bold">{task.zone.nameAr}</div>
           </div>
-          <div>
-            <p className="text-xs text-slate-500 mb-1">المهندس المسؤول</p>
+          
+          <div className="form-group">
+            <label className="form-label-tab text-xs">المهندس المسؤول</label>
             {session?.user?.role === "SUPER_ADMIN" || session?.user?.role === "PROJECT_MANAGER" ? (
               <select 
-                className="input text-xs py-1.5 px-2 bg-transparent border-white/10 hover:border-white/20 transition-colors w-full"
+                className="input h-11 text-sm font-bold"
                 value={task.engineerId}
                 disabled={updatingEngineer}
                 onChange={(e) => updateEngineer(e.target.value)}
               >
                 {engineers.map((e) => (
-                  <option key={e.id} value={e.id} className="bg-slate-900">{e.nameAr || e.name}</option>
+                  <option key={e.id} value={e.id}>{e.nameAr || e.name}</option>
                 ))}
               </select>
             ) : (
-              <p className="text-sm text-white font-medium">{task.engineer.nameAr || task.engineer.name}</p>
+              <div className="input h-11 flex items-center text-sm font-bold">{task.engineer.nameAr || task.engineer.name}</div>
             )}
           </div>
-          <div>
-            <p className="text-xs text-slate-500 mb-1">تاريخ البداية</p>
-            <p className="text-sm text-white font-medium">{new Date(task.startDate).toLocaleDateString("ar-IQ")}</p>
+          
+          <div className="form-group">
+            <label className="form-label-tab text-xs">تاريخ البداية</label>
+            <div className="input h-11 flex items-center text-sm font-bold">{new Date(task.startDate).toLocaleDateString("ar-IQ")}</div>
           </div>
-          <div>
-            <p className="text-xs text-slate-500 mb-1">الموعد النهائي</p>
-            <div className="flex items-center gap-2">
-              <input type="date" className="input text-xs py-1 w-full max-w-[130px]" dir="ltr" value={editEndDate} onChange={(e) => setEditEndDate(e.target.value)} />
-              <button className="btn btn-primary text-xs py-1 px-3 whitespace-nowrap" onClick={updateEndDate} disabled={savingDate}>
+          
+          <div className="form-group">
+            <label className="form-label-tab text-xs">الموعد النهائي</label>
+            <div className="flex w-full">
+              <input type="date" className="input h-11 text-sm font-bold rounded-l-none border-l border-white/10" dir="ltr" value={editEndDate} onChange={(e) => setEditEndDate(e.target.value)} />
+              <button className="btn btn-primary h-11 rounded-r-none px-4" onClick={updateEndDate} disabled={savingDate}>
                 {savingDate ? "..." : "حفظ"}
               </button>
             </div>
@@ -204,20 +206,22 @@ export default function TaskDetailPage() {
         {task.customFields.length > 0 && (
           <div className="glass-card p-5">
             <h2 className="font-semibold text-white mb-4">الحقول المخصصة</h2>
-            <div className="space-y-3">
+            <div className="space-y-4">
               {task.customFields.map((field: any) => {
                 const value = task.fieldValues.find((fv: any) => fv.fieldId === field.id);
                 return (
-                  <div key={field.id} className="p-3 rounded-xl bg-white/3 border border-white/5">
-                    <div className="flex items-center justify-between">
-                      <p className="text-sm font-medium text-slate-300">{field.labelAr}</p>
-                      {field.isRequired && <span className="text-xs text-red-400">مطلوب</span>}
+                  <div key={field.id} className="form-group">
+                    <label className="form-label-tab text-xs flex justify-between gap-4">
+                      <span>{field.labelAr}</span>
+                      {field.isRequired && <span className="text-red-700">مطلوب</span>}
+                    </label>
+                    <div className="input min-h-11 flex items-center text-sm font-bold">
+                      {value ? (
+                        <span className="text-white">{value.value}</span>
+                      ) : (
+                        <span className="text-slate-500 italic">لم يُعبأ بعد</span>
+                      )}
                     </div>
-                    {value ? (
-                      <p className="text-sm text-amber-400 mt-1 font-medium">{value.value}</p>
-                    ) : (
-                      <p className="text-xs text-slate-600 mt-1 italic">لم يُعبأ بعد</p>
-                    )}
                   </div>
                 );
               })}

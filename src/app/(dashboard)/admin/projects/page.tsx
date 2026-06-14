@@ -208,33 +208,33 @@ export default function AdminProjectsPage() {
             <h2 className="text-lg font-bold text-white mb-4 flex-shrink-0">{editProject ? "تعديل المشروع" : "إنشاء مشروع جديد"}</h2>
             <div className="space-y-4 overflow-y-auto flex-1 pr-1 custom-scrollbar">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label className="text-xs text-slate-400 mb-1 block">اسم المشروع (AR) *</label>
-                  <input className="input" value={form.nameAr} onChange={(e) => setForm({ ...form, nameAr: e.target.value })} placeholder="مثال: مجمع الأمل السكني" />
+                <div className="floating-group">
+                  <input className="floating-input peer" placeholder=" " value={form.nameAr} onChange={(e) => setForm({ ...form, nameAr: e.target.value })} />
+                  <label className="floating-label">اسم المشروع (AR) *</label>
                 </div>
-                <div>
-                  <label className="text-xs text-slate-400 mb-1 block">Project Name (EN)</label>
-                  <input className="input" dir="ltr" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="e.g. Al-Amal Complex" />
-                </div>
-              </div>
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="text-xs text-slate-400 mb-1 block">الموقع (AR)</label>
-                  <input className="input" value={form.locationAr} onChange={(e) => setForm({ ...form, locationAr: e.target.value })} placeholder="بغداد، العراق" />
-                </div>
-                <div>
-                  <label className="text-xs text-slate-400 mb-1 block">Location (EN)</label>
-                  <input className="input" dir="ltr" value={form.location} onChange={(e) => setForm({ ...form, location: e.target.value })} placeholder="Baghdad, Iraq" />
+                <div className="floating-group">
+                  <input className="floating-input peer" dir="ltr" placeholder=" " value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
+                  <label className="floating-label">Project Name (EN)</label>
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="text-xs text-slate-400 mb-1 block">تاريخ البداية *</label>
-                  <input type="date" className="input" dir="ltr" value={form.startDate} onChange={(e) => setForm({ ...form, startDate: e.target.value })} />
+                <div className="floating-group">
+                  <input className="floating-input peer" placeholder=" " value={form.locationAr} onChange={(e) => setForm({ ...form, locationAr: e.target.value })} />
+                  <label className="floating-label">الموقع (AR)</label>
                 </div>
-                <div>
-                  <label className="text-xs text-slate-400 mb-1 block">تاريخ الانتهاء *</label>
-                  <input type="date" className="input" dir="ltr" value={form.endDate} onChange={(e) => setForm({ ...form, endDate: e.target.value })} />
+                <div className="floating-group">
+                  <input className="floating-input peer" dir="ltr" placeholder=" " value={form.location} onChange={(e) => setForm({ ...form, location: e.target.value })} />
+                  <label className="floating-label">Location (EN)</label>
+                </div>
+              </div>
+              <div className="grid grid-cols-2 gap-3">
+                <div className="floating-group">
+                  <input type="date" className="floating-input peer" dir="ltr" value={form.startDate} onChange={(e) => setForm({ ...form, startDate: e.target.value })} />
+                  <label className="floating-label" style={{ top: "0.5rem", fontSize: "0.65rem", color: "rgba(212, 175, 55, 0.8)", transform: "translateY(0)" }}>تاريخ البداية *</label>
+                </div>
+                <div className="floating-group">
+                  <input type="date" className="floating-input peer" dir="ltr" value={form.endDate} onChange={(e) => setForm({ ...form, endDate: e.target.value })} />
+                  <label className="floating-label" style={{ top: "0.5rem", fontSize: "0.65rem", color: "rgba(212, 175, 55, 0.8)", transform: "translateY(0)" }}>تاريخ الانتهاء *</label>
                 </div>
               </div>
               <div>
